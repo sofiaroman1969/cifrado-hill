@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encriptación Hill</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-content">
+            <h2><i class="fas fa-lock"></i> Encriptador Hill</h2>
+            <p class="subtitle">Cifrado de Matrices</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header-info">
+            <div class="info-row">
+                <i class="fas fa-university"></i>
+                <div>
+                    <strong>Escuela:</strong> Tecnológico de Software
+                </div>
+            </div>
+            <div class="info-row">
+                <i class="fas fa-user-graduate"></i>
+                <div>
+                    <strong>Estudiante:</strong> Maria Sofia Roman Dominguez
+                </div>
+            </div>
+            <div class="info-row">
+                <i class="fas fa-book"></i>
+                <div>
+                    <strong>Materia:</strong> Fundamentos de Álgebra
+                </div>
+            </div>
+            <div class="info-row">
+                <i class="fas fa-chalkboard-user"></i>
+                <div>
+                    <strong>Profesor:</strong> Jorge Javier Pedrozo
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de entrada de mensaje -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-envelope"></i>
+                <h3>Mensaje Original</h3>
+            </div>
+            <div class="card-body">
+                <textarea id="mensaje" maxlength="30" placeholder="Escribe tu mensaje aquí (máx. 30 caracteres)..."></textarea>
+                <div class="char-count-container">
+                    <span class="char-count"><span id="charCount">0</span>/30</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de matriz del mensaje -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-th"></i>
+                <h3>Matriz del Mensaje</h3>
+            </div>
+            <div class="card-body">
+                <div id="matrizMensaje" class="matriz-display"></div>
+            </div>
+        </div>
+
+        <!-- Sección de matriz clave -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-key"></i>
+                <h3>Matriz Clave (2x2)</h3>
+            </div>
+            <div class="card-body">
+                <p class="hint">Ingresa los valores de la matriz clave:</p>
+                <div class="matriz-input-grid">
+                    <div class="matriz-cell">
+                        <label for="k11">a</label>
+                        <input type="number" id="k11" placeholder="0">
+                    </div>
+                    <div class="matriz-cell">
+                        <label for="k12">b</label>
+                        <input type="number" id="k12" placeholder="0">
+                    </div>
+                    <div class="matriz-cell">
+                        <label for="k21">c</label>
+                        <input type="number" id="k21" placeholder="0">
+                    </div>
+                    <div class="matriz-cell">
+                        <label for="k22">d</label>
+                        <input type="number" id="k22" placeholder="0">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="button-group">
+            <button id="encriptar" class="btn btn-primary">
+                <i class="fas fa-lock"></i> Encriptar
+            </button>
+            <button id="desencriptar" class="btn btn-secondary">
+                <i class="fas fa-unlock"></i> Desencriptar
+            </button>
+            <button id="limpiar" class="btn btn-tertiary">
+                <i class="fas fa-trash"></i> Limpiar
+            </button>
+        </div>
+
+        <!-- Sección de resultado -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-check-circle"></i>
+                <h3>Resultado</h3>
+            </div>
+            <div class="card-body">
+                <div id="resultado" class="resultado-box">
+                    <p class="empty-state">El resultado aparecerá aquí...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de información -->
+        <div class="card info-card">
+            <div class="card-header">
+                <i class="fas fa-info-circle"></i>
+                <h3>¿Cómo funciona?</h3>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li>Ingresa tu mensaje (máx. 30 caracteres)</li>
+                    <li>Completa la matriz clave 2x2</li>
+                    <li>Haz clic en "Encriptar" o "Desencriptar"</li>
+                    <li>El resultado se mostrará abajo</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
